@@ -104,6 +104,7 @@ rules.md                       # regras normativas de desenvolvimento
 - Uma dependência nova DEVE ser justificada pelo uso real; não adicionar biblioteca “para uso futuro”.
 - Versões de dependências críticas DEVEM ser fixadas ou limitadas por faixa compatível e registradas no lockfile.
 - Atualizações de dependências DEVEM ser isoladas de alterações funcionais quando possível.
+- Instalações de dpendências DEVEM ser feitas, majoritariamente através da CLI, evitando criar arquivos de configuração manualmente sempre que possível
 
 ## 5. Nomenclatura e organização
 
