@@ -1,0 +1,26 @@
+# Dependencies and package-manager state
+node_modules/
+.pnpm-store/
+
+# Environment files (examples remain versioned)
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Build output and caches
+.next/
+dist/
+coverage/
+.turbo/
+*.tsbuildinfo
+
+# Logs and local artifacts
+*.log
+logs/
+.DS_Store
+Thumbs.db
+
+# Editors
+.idea/
+.vscode/

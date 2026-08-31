@@ -54,7 +54,7 @@ Regras:
 
 | ID | Spec | Dependências | Execução | Resultado principal | Status |
 |---|---|---|---|---|---|
-| S00 | Fundação do monorepo | Nenhuma | Crítica | Apps, packages, comandos e configuração base | `[ ]` |
+| S00 | Fundação do monorepo | Nenhuma | Crítica | Apps, packages, comandos e configuração base | `[x]` |
 | S01 | Banco, Prisma e modelo de domínio | S00 | Paralela após S00 | Schema, migrations e cliente de banco Neon | `[ ]` |
 | S02 | Better Auth e sessão | S00, S01 | Paralela com S03 | Email/senha, Google, GitHub e sessão | `[ ]` |
 | S03 | API NestJS e autorização | S00, S01, S02 | Paralela parcial com S04 | API REST, guards e contratos | `[ ]` |

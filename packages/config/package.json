@@ -1,0 +1,25 @@
+{
+  "name": "@flux/config",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./eslint/base": "./eslint/base.mjs",
+    "./eslint/nextjs": "./eslint/nextjs.mjs",
+    "./eslint/nestjs": "./eslint/nestjs.mjs",
+    "./typescript/base.json": "./typescript/base.json",
+    "./typescript/nextjs.json": "./typescript/nextjs.json",
+    "./typescript/nestjs.json": "./typescript/nestjs.json",
+    "./prettier": "./prettier/index.mjs"
+  },
+  "dependencies": {
+    "@eslint/js": "9.39.1",
+    "eslint-config-next": "16.3.3",
+    "eslint-plugin-import-x": "4.16.1",
+    "typescript-eslint": "8.46.2"
+  },
+  "peerDependencies": {
+    "eslint": "9.39.1",
+    "typescript": "5.9.3"
+  }
+}

@@ -1,0 +1,3 @@
+{
+  "extends": "@flux/config/typescript/base.json"
+}

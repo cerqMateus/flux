@@ -1,0 +1,30 @@
+{
+  "name": "flux",
+  "version": "0.0.0",
+  "private": true,
+  "packageManager": "pnpm@11.19.0",
+  "engines": {
+    "node": ">=24 <25",
+    "pnpm": "11.19.0"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@flux/config": "workspace:*",
+    "@eslint/js": "9.39.1",
+    "eslint": "9.39.1",
+    "eslint-config-next": "16.3.3",
+    "eslint-plugin-import-x": "4.16.1",
+    "prettier": "3.6.2",
+    "turbo": "2.10.12",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.46.2"
+  }
+}

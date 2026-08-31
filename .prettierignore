@@ -1,0 +1,12 @@
+node_modules
+.next
+dist
+coverage
+.turbo
+pnpm-lock.yaml
+next-env.d.ts
+
+# Normative product documents are maintained independently from code formatting.
+AGENTS.md
+PRD.md
+Specs
