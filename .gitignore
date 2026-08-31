@@ -1,0 +1,43 @@
+# Dependencies and package-manager state
+node_modules/
+.pnpm-store/
+.pnp.*
+.corepack/
+.corepack-bin/
+
+# Build, cache, coverage, and test artifacts
+.turbo/
+dist/
+build/
+out/
+.next/
+coverage/
+.nyc_output/
+playwright-report/
+test-results/
+*.tsbuildinfo
+
+# Local runtime files
+*.log
+logs/
+tmp/
+temp/
+*.local
+*.local.*
+
+# Environment files; safe templates stay tracked
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Editor and operating system files
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+Desktop.ini
