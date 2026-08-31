@@ -1,0 +1,53 @@
+.container {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 1.5rem;
+}
+
+.card {
+  width: min(100%, 30rem);
+  padding: clamp(1.5rem, 5vw, 3rem);
+  border: 1px solid rgba(16, 24, 40, 0.1);
+  border-radius: 1.5rem;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 1rem 3rem rgba(16, 24, 40, 0.08);
+}
+
+.code {
+  margin: 0 0 0.75rem;
+  color: #635bff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.card h1 {
+  margin: 0;
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  letter-spacing: -0.04em;
+}
+
+.description {
+  margin: 1rem 0 1.5rem;
+  color: #667085;
+  line-height: 1.6;
+}
+
+.action {
+  display: inline-flex;
+  padding: 0.75rem 1rem;
+  border-radius: 0.7rem;
+  background: #635bff;
+  color: #fff;
+  font-weight: 700;
+}
+
+.action:focus-visible {
+  outline: 3px solid rgba(99, 91, 255, 0.35);
+  outline-offset: 3px;
+}
+
+.action:hover {
+  background: #4f46e5;
+}
