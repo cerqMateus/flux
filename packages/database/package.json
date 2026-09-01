@@ -7,18 +7,34 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./prisma": {
+      "types": "./dist/prisma.d.ts",
+      "import": "./dist/prisma.js"
     }
   },
   "files": [
     "dist"
   ],
   "scripts": {
+    "db:generate": "prisma generate",
+    "db:migrate:dev": "prisma migrate dev",
+    "db:migrate:deploy": "prisma migrate deploy",
+    "db:validate": "prisma validate",
     "build": "tsc -p tsconfig.json",
     "lint": "eslint .",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "node --test"
   },
   "devDependencies": {
-    "@flux/config": "workspace:*"
+    "@flux/config": "workspace:*",
+    "@types/ws": "8.18.1",
+    "prisma": "7.10.0"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "1.0.2",
+    "@prisma/adapter-neon": "7.10.0",
+    "@prisma/client": "7.10.0",
+    "ws": "8.18.3"
   }
 }

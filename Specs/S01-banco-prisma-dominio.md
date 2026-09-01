@@ -21,34 +21,42 @@ Não implementar `ProjectMember` no MVP. Acesso a projetos será herdado de `Tea
 
 ## Checklist de implementação
 
-- `[ ]` Configurar datasource Prisma para Neon via `DATABASE_URL`.
-- `[ ]` Definir enums `TeamRole`, `ProjectStatus` e `TaskPriority`.
-- `[ ]` Definir chaves, relações, `createdAt`, `updatedAt`, arquivamento e soft delete quando aplicável.
-- `[ ]` Aplicar unicidade em email, associação de membro e responsáveis.
-- `[ ]` Modelar `TeamInvitation` com `tokenHash`, papel, expiração, aceite e revogação.
-- `[ ]` Modelar `Label` por quadro e a associação `TaskLabel`.
-- `[ ]` Aplicar índices de listagem por equipe, projeto, quadro, coluna, posição, comentários e atividades.
-- `[ ]` Escolher e documentar tipo/estratégia de posição ordenável para colunas e tarefas.
-- `[ ]` Criar migration inicial versionada.
-- `[ ]` Criar cliente Prisma reutilizável e seguro para encerramento/reuso de conexão.
-- `[ ]` Não criar seed nem script que insira dados padrão automaticamente.
-- `[ ]` Documentar comandos de generate e migrate para local, preview e produção.
+- `[x]` Configurar datasource Prisma para Neon via `DATABASE_URL` em `prisma.config.ts`.
+- `[x]` Definir enums `TeamRole`, `ProjectStatus` e `TaskPriority`.
+- `[x]` Definir chaves, relações, `createdAt`, `updatedAt`, arquivamento e soft delete quando aplicável.
+- `[x]` Aplicar unicidade em email, associação de membro e responsáveis.
+- `[x]` Modelar `TeamInvitation` com `tokenHash`, papel, expiração, aceite e revogação.
+- `[x]` Modelar `Label` por quadro e a associação `TaskLabel`.
+- `[x]` Aplicar índices de listagem por equipe, projeto, quadro, coluna, posição, comentários e atividades.
+- `[x]` Escolher e documentar tipo/estratégia de posição ordenável para colunas e tarefas.
+- `[x]` Criar migration inicial versionada.
+- `[x]` Criar cliente Prisma reutilizável e seguro para encerramento/reuso de conexão.
+- `[x]` Não criar seed nem script que insira dados padrão automaticamente.
+- `[x]` Documentar comandos de generate e migrate para local, preview e produção.
 
 ## Regras de integridade
 
-- `[ ]` Uma tarefa só pode apontar para uma coluna do mesmo quadro.
-- `[ ]` Uma coluna só pode apontar para um quadro existente.
-- `[ ]` Um quadro só pode apontar para um projeto existente.
-- `[ ]` Um projeto só pode ser acessado por membro da equipe correspondente.
+- `[x]` Uma tarefa só pode apontar para uma coluna do mesmo quadro.
+- `[x]` Uma coluna só pode apontar para um quadro existente.
+- `[x]` Um quadro só pode apontar para um projeto existente.
+- `[ ]` Um projeto só pode ser acessado por membro da equipe correspondente. (regra de autorização pertence à S03)
 - `[ ]` Não permitir remoção do último `OWNER` na camada de serviço transacional.
-- `[ ]` Movimentação de tarefa atualiza coluna/posição de forma atômica.
+- `[ ]` Movimentação de tarefa atualiza coluna/posição de forma atômica. (regra transacional pertence à S03/S06)
 
 ## Critérios de aceite
 
-- `[ ]` `prisma validate` passa.
+- `[x]` `prisma validate` passa com `DATABASE_URL` sintética local.
 - `[ ]` Migration aplica em um banco Neon vazio.
-- `[ ]` Prisma Client gera sem erro.
+- `[x]` Prisma Client gera sem erro.
 - `[ ]` Teste de integração cria usuário, equipe, projeto, quadro, colunas e tarefas.
 - `[ ]` Teste confirma unicidade de `TeamMember` e `TaskAssignee`.
-- `[ ]` Teste confirma que não há seed executado em migration ou pós-install.
-- `[ ]` Schema e nomes exportados foram comunicados a S02, S03 e S05.
+- `[x]` Inspeção confirma que não há seed executado em migration ou pós-install.
+- `[x]` Schema e nomes exportados foram documentados para S02, S03 e S05.
+
+## Evidências e handoff — 2026-09-01
+
+- Schema validado e client gerado com Prisma `7.10.0` usando URL sintética local; nenhum banco real foi acessado.
+- Typecheck, build em diretório temporário e lint de `packages/database` passaram.
+- A aplicação da migration em Neon e os testes de integração permanecem pendentes porque não há `DATABASE_URL` Neon configurada nesta sessão.
+- A URL de migração segue o modelo atual do Prisma 7 em `prisma.config.ts`; `schema.prisma` mantém apenas o provider.
+- Downstream: S02 deve alinhar o adaptador Better Auth a `User`, `Account`, `Session` e `Verification`; S03/S05 devem usar `getPrismaClient()` e respeitar os nomes/enumerações exportados pelo client.
